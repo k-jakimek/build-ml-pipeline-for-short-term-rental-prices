@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "verified_at_utc": "2026-12-01T19:13:25.347638+00:00",
+  "project": "k-jakimek-test-company/nyc_airbnb",
+  "release_tag": "1.0.4",
+  "selection": {
+    "rule": "Lowest validation MAE among completed train_random_forest runs on the release dataset sample1.csv.",
+    "completed_runs_with_mae_reviewed": 17,
+    "selected_run_id": "58zej18u",
+    "selected_run_name": "divine-grass-38",
+    "selected_run_url": "https://forge.coreweave.com/wandb/k-jakimek-test-company/nyc_airbnb/runs/58zej18u",
+    "validation_mae": 33.8041660214768,
+    "validation_r2": 0.5653887296334597,
+    "source_model_artifact": "k-jakimek-test-company/nyc_airbnb/random_forest_export:v28",
+    "source_model_digest": "62ba4d5d24f25de8a7f08bf4c1ffe83f",
+    "excluded_lower_mae_run": {
+      "run_id": "fg7bmf6b",
+      "validation_mae": 32.41504425390486,
+      "reason": "Uses sample2.csv and trainval_data.csv:v1; validation MAE is not comparable to the release sample1.csv split."
+    }
+  },
+  "modeling": {
+    "test_size": 0.2,
+    "val_size": 0.2,
+    "random_seed": 42,
+    "stratify_by": "neighbourhood_group",
+    "max_tfidf_features": 30,
+    "random_forest": {
+      "n_estimators": 100,
+      "max_depth": 15,
+      "min_samples_split": 4,
+      "min_samples_leaf": 3,
+      "n_jobs": -1,
+      "criterion": "squared_error",
+      "max_features": 0.33,
+      "oob_score": true
+    }
+  },
+  "input_lineage": [
+    {
+      "artifact": "k-jakimek-test-company/nyc_airbnb/trainval_data.csv:v0",
+      "digest": "f76078975e2386e6e8b181d1e5aca6e9",
+      "producer_run_id": "x7njvn9f",
+      "producer_config": {
+        "input": "clean_sample.csv:latest",
+        "random_seed": 42,
+        "stratify_by": "neighbourhood_group",
+        "test_size": 0.2
+      }
+    },
+    {
+      "artifact": "k-jakimek-test-company/nyc_airbnb/clean_sample.csv:v0",
+      "digest": "d1caf0f1b6fe9e1d49d7c0b252c8b39a",
+      "producer_run_id": "spxbm52m",
+      "producer_config": {
+        "input_artifact": "sample.csv:latest",
+        "max_price": 350,
+        "min_price": 10,
+        "output_artifact": "clean_sample.csv",
+        "output_description": "Data with outliers and null values removed",
+        "output_type": "clean_sample"
+      }
+    },
+    {
+      "artifact": "k-jakimek-test-company/nyc_airbnb/sample.csv:v0",
+      "digest": "0f8a022e14c0dfab1f51bc9d9fe08171",
+      "producer_run_id": "y8qptj9t",
+      "producer_config": {
+        "artifact_description": "Raw file as downloaded",
+        "artifact_name": "sample.csv",
+        "artifact_type": "raw_data",
+        "sample": "sample1.csv"
+      }
+    }
+  ],
+  "validation": {
+    "status": "validated_and_promoted",
+    "training_run_id": "006a8fd2",
+    "training_run_url": "https://forge.coreweave.com/wandb/k-jakimek-test-company/nyc_airbnb/runs/006a8fd2",
+    "validation_mae": 33.8041660214768,
+    "validation_r2": 0.5653887296334597,
+    "model_artifact": "k-jakimek-test-company/nyc_airbnb/random_forest_export:v34",
+    "model_digest": "d11dd483a3780d46e962636dcffcafc3",
+    "training_input_artifact": "k-jakimek-test-company/nyc_airbnb/trainval_data.csv:v0",
+    "training_source": "src/train_random_forest/run.py with portable artifact download path and explicit W&B run completion",
+    "training_source_parent_commit": "f774a154bbfd8ee8777f068fea27836f4c7cfed2",
+    "recomputed_validation_mae_from_downloaded_model": 33.8041660214768,
+    "test_run_id": "jw65d6vm",
+    "test_run_url": "https://forge.coreweave.com/wandb/k-jakimek-test-company/nyc_airbnb/runs/jw65d6vm",
+    "test_artifact": "k-jakimek-test-company/nyc_airbnb/test_data.csv:v0",
+    "test_artifact_digest": "9ca0aef05b9a8a101353decd35afd81e",
+    "test_rows": 3801,
+    "test_mae": 33.288321127244785,
+    "test_r2": 0.5808443932463209,
+    "production_reference": "k-jakimek-test-company/nyc_airbnb/random_forest_export:prod",
+    "production_artifact_id": "QXJ0aWZhY3Q6NDcyODEyMjE3NA==",
+    "previous_production_artifact_id": "QXJ0aWZhY3Q6MzY5NDkyOTkyOA==",
+    "runtime": {
+      "python": "3.13.15",
+      "scikit_learn": "1.7.2",
+      "pandas": "2.3.2",
+      "mlflow": "3.3.2",
+      "wandb": "0.31.2"
+    }
+  }
+}

@@ -51,11 +51,10 @@ def go(args):
     # Fix the random seed for the Random Forest, so we get reproducible results
     rf_config['random_state'] = args.random_seed
 
-    run.use_artifact(args.trainval_artifact).file()
     ######################################
     # Use run.use_artifact(...).file() to get the train and validation artifact (args.trainval_artifact)
     # and save the returned path in train_local_path
-    trainval_local_path = run.use_artifact(args.trainval_artifact).file()
+    trainval_local_path = run.use_artifact(args.trainval_artifact).file(root="artifacts/trainval_data")
     ######################################
 
     X = pd.read_csv(trainval_local_path)
@@ -132,6 +131,8 @@ def go(args):
           "feature_importance": wandb.Image(fig_feat_imp),
         }
     )
+
+    run.finish()
 
 
 def plot_feature_importance(pipe, feat_names):
