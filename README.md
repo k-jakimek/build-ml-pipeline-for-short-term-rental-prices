@@ -490,9 +490,11 @@ column contains the title of the post on the rental website. Our pipeline perfor
 based on [TF-IDF](https://monkeylearn.com/blog/what-is-tf-idf/) (term frequency-inverse document frequency) and can 
 extract a good amount of information from the feature.
 
-Go to the artifact section of the selected job, and select the 
-`model_export` output artifact.  Add a ``prod`` tag to it to mark it as 
-"production ready".
+Go to the artifact section of the selected job and select the
+`random_forest_export` output artifact under the `model_export` type.
+The artifact **name** is `random_forest_export`; `model_export` is its descriptive
+**type**. Add the `prod` alias to the selected version so downstream steps can
+retrieve `random_forest_export:prod`.
 
 ### Test
 Use the provided step ``test_regression_model`` to test your production model against the

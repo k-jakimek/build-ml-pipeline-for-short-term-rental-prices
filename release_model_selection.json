@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "verified_at_utc": "2026-12-01T19:13:25.347638+00:00",
+  "verified_at_utc": "2026-12-01T19:32:10.067127+00:00",
   "project": "k-jakimek-test-company/nyc_airbnb",
-  "release_tag": "1.0.4",
+  "release_tag": "1.0.5",
   "selection": {
     "rule": "Lowest validation MAE among completed train_random_forest runs on the release dataset sample1.csv.",
     "completed_runs_with_mae_reviewed": 17,
@@ -101,6 +101,26 @@
       "pandas": "2.3.2",
       "mlflow": "3.3.2",
       "wandb": "0.31.2"
-    }
+    },
+    "production_verified_at_utc": "2026-12-01T19:32:10.067127+00:00"
+  },
+  "eda": {
+    "notebook": "EDA.ipynb",
+    "execution_mode": "online",
+    "fresh_kernel": true,
+    "code_cells_executed": 8,
+    "error_outputs": 0,
+    "run_id": "bejtj2pq",
+    "run_url": "https://forge.coreweave.com/wandb/k-jakimek-test-company/nyc_airbnb/runs/bejtj2pq",
+    "run_state": "finished",
+    "input_artifact": "k-jakimek-test-company/nyc_airbnb/sample.csv:v0",
+    "input_digest": "0f8a022e14c0dfab1f51bc9d9fe08171",
+    "raw_rows": 20000,
+    "cleaned_rows": 19001,
+    "price_min": 10,
+    "price_max": 350,
+    "last_review_dtype": "datetime64[ns]",
+    "missing_values": "Inspected before and after cleaning; imputation explicitly deferred to the inference pipeline.",
+    "wandb_run_finished": true
   }
 }
